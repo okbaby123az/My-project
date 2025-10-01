@@ -1,0 +1,38 @@
+package com.example.khothngminh.Adapter
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.khothngminh.R
+import com.example.khothngminh.model.Product
+
+class ProductAdapter(private val productList: List<Product>) :
+    RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
+
+    class ProductViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvName: TextView = itemView.findViewById(R.id.tvPName)
+        val tvSku: TextView = itemView.findViewById(R.id.tvPSku)
+        val tvQuantity: TextView = itemView.findViewById(R.id.tvPQuantity)
+        val tvPrice: TextView = itemView.findViewById(R.id.tvPrice)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_product, parent, false)
+        return ProductViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
+        val product = productList[position]
+        holder.tvName.text = product.name
+        holder.tvSku.text = "Mã: ${product.id}"
+        holder.tvQuantity.text = "Số lượng: ${product.quantity}"
+        holder.tvPrice.text = "Giá: ${product.price}"
+    }
+
+    override fun getItemCount(): Int {
+        return productList.size
+    }
+}
