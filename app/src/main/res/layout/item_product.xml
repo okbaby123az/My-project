@@ -1,72 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="12dp"
-    android:background="@android:color/white">
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp">
 
-    <!-- Tên sản phẩm -->
-    <TextView
-        android:id="@+id/tvPName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Tên sản phẩm"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <!-- Mã sản phẩm -->
-    <TextView
-        android:id="@+id/tvPSku"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mã sản phẩm"
-        android:textSize="14sp" />
-
-    <!-- Số lượng -->
-    <TextView
-        android:id="@+id/tvPQuantity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Số lượng"
-        android:textSize="14sp" />
-
-    <!-- Giá -->
-    <TextView
-        android:id="@+id/tvPrice"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Giá"
-        android:textSize="14sp"
-        android:textColor="@android:color/holo_red_dark" />
-
-    <!-- Các nút thao tác -->
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="end"
-        android:layout_marginTop="8dp">
+        android:padding="12dp">
 
-        <Button
+        <!-- SKU -->
+        <TextView
+            android:id="@+id/tvPSku"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="SKU123"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/guidelineButtons"
+            app:layout_constraintHorizontal_bias="0"/>
+
+        <!-- Tên sản phẩm -->
+        <TextView
+            android:id="@+id/tvPName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Tên sản phẩm"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvPSku"
+            app:layout_constraintEnd_toStartOf="@+id/guidelineButtons"/>
+
+        <!-- Giá -->
+        <TextView
+            android:id="@+id/tvPrice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Giá: 10000"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvPName"
+            app:layout_constraintEnd_toStartOf="@+id/guidelineButtons"/>
+
+        <!-- Số lượng -->
+        <TextView
+            android:id="@+id/tvPQuantity"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Số lượng: 0"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvPrice"
+            app:layout_constraintEnd_toStartOf="@+id/guidelineButtons"/>
+
+        <!-- Guideline để nút -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineButtons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.75"/>
+
+        <!-- Nút Edit -->
+        <ImageButton
             android:id="@+id/btnEdit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Edit" />
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Edit"
+            android:src="@drawable/ic_edit_24"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:layout_constraintStart_toEndOf="@id/guidelineButtons"
+            app:layout_constraintTop_toTopOf="parent"/>
 
-        <Button
+        <!-- Nút Delete -->
+        <ImageButton
             android:id="@+id/btnDelete"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Delete"
-            android:layout_marginStart="8dp" />
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Delete"
+            android:src="@drawable/ic_delete_24"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:layout_constraintStart_toEndOf="@id/btnEdit"
+            app:layout_constraintTop_toTopOf="parent"/>
 
-        <Button
+        <!-- Nút Stock -->
+        <ImageButton
             android:id="@+id/btnStock"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Stock"
-            android:layout_marginStart="8dp" />
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Stock"
+            android:src="@drawable/ic_inventory_24"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:layout_constraintStart_toEndOf="@id/btnDelete"
+            app:layout_constraintTop_toTopOf="parent"/>
 
-    </LinearLayout>
-</LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

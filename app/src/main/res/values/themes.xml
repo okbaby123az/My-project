@@ -1,11 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Base application theme -->
-    <style name="Theme.KhoThôngMinh" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize your light theme here -->
+    <!-- App theme -->
+    <style name="Theme.KhoThongMinh" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color -->
         <item name="colorPrimary">@color/purple_500</item>
-        <item name="colorPrimaryDark">@color/purple_700</item>
-        <item name="colorAccent">@color/teal_200</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+
+        <!-- Status bar color -->
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
     </style>
 
 </resources>

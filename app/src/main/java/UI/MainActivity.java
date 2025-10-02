@@ -1,24 +1,19 @@
 package UI;
 
-import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.os.Bundle;
-
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.example.khothngminh.R;
 import Adapter.ProductAdapter;
-import db.DBHelper;
 import model.Product;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-
+import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity implements ProductAdapter.OnItemActionListener {
-    private DBHelper db;
+
     private ProductAdapter adapter;
 
     @Override
@@ -26,50 +21,44 @@ public class MainActivity extends AppCompatActivity implements ProductAdapter.On
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        db = new DBHelper(this);
-
-        @SuppressLint({"MissingInflatedId", "LocalSuppress"}) RecyclerView rv = findViewById(R.id.recyclerViewProducts);
+        RecyclerView rv = findViewById(R.id.recyclerViewProducts);
         rv.setLayoutManager(new LinearLayoutManager(this));
+
         adapter = new ProductAdapter(this);
         rv.setAdapter(adapter);
 
         FloatingActionButton fabAdd = findViewById(R.id.fabAdd);
-        @SuppressLint({"MissingInflatedId", "LocalSuppress"}) FloatingActionButton fabHistory = findViewById(R.id.fabHistory);
+        fabAdd.setOnClickListener(v -> addSampleProduct());
 
-        fabAdd.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddProductActivity.class)));
-        fabHistory.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, TransactionHistoryActivity.class)));
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
         loadProducts();
     }
 
     private void loadProducts() {
-        List<Product> list = db.getAllProducts();
+        List<Product> list = new ArrayList<>();
+        list.add(new Product("Sản phẩm A", "SKU001", 10, 2, 12000.5, "Kệ 1"));
+        list.add(new Product("Sản phẩm B", "SKU002", 5, 1, 35000, "Kệ 2"));
+        list.add(new Product("Sản phẩm C", "SKU003", 8, 1, 7890, "Kệ 3"));
+
         adapter.setProducts(list);
     }
 
-    // ProductAdapter callbacks
-    @Override
-    public void onEdit(Product product) {
-        Intent it = new Intent(this, AddProductActivity.class);
-        it.putExtra("productId", product.getId());
-        startActivity(it);
+    private void addSampleProduct() {
+        List<Product> current = new ArrayList<>(adapter.products);
+        int nextId = current.size() + 1;
+        current.add(new Product("Sản phẩm mới " + nextId, "SKU00" + nextId, 3, 1, 15000, "Kệ 4"));
+        adapter.setProducts(current);
     }
+
+    @Override
+    public void onEdit(Product product) { }
 
     @Override
     public void onDelete(Product product) {
-        db.deleteProduct(product.getId());
-        loadProducts();
+        List<Product> current = new ArrayList<>(adapter.products);
+        current.remove(product);
+        adapter.setProducts(current);
     }
 
     @Override
-    public void onStockChange(Product product) {
-        // open stock dialog
-        StockDialog dialog = new StockDialog(this, product, db, () -> loadProducts());
-        dialog.show();
-    }
+    public void onStockChange(Product product) { }
 }
-
